@@ -12,21 +12,27 @@ public class LauncherScript : MonoBehaviour
 
     public RawImage powerMeter;
     public RectTransform rt;
-    private float powerMeterMaxSize = 420f;
+    private float powerMeterMinSize = -720f;
+    private float powerMeterMaxSize = -575f;
     private float currentMeterSize;
+
+    float top;
 
     public bool spaceBar = false;
 
-    //
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
         rt = powerMeter.GetComponent<RectTransform>();
+
+        top = powerMeterMinSize;
+        Debug.Log("Top: " + top);
+
+        Debug.Log("Current Power Bar Size: " + rt.offsetMax);
         //Set the power meter to the starting size; invisible when the game starts
-        rt.sizeDelta = new Vector2(rt.sizeDelta.x, 524);
-        currentMeterSize = rt.sizeDelta.y;
-        Debug.Log("Starting size: " + rt.sizeDelta.x);
+        rt.offsetMax = new Vector2(rt.offsetMax.x, top);
+        //currentMeterSize = rt.offsetMax.y;
+        Debug.Log("Starting size: " + rt.offsetMax.y);
     }
 
     // Update is called once per frame
@@ -51,22 +57,20 @@ public class LauncherScript : MonoBehaviour
 
     void WindUp(bool isWinding)
     {
-        if (!isWinding)
+        if (isWinding)
         {
-            currentMeterSize--;
-            if (currentMeterSize > 0)
+            currentMeterSize++;
+            if (currentMeterSize > powerMeterMaxSize)
             {
                 currentMeterSize = powerMeterMaxSize;
             }
-            rt.sizeDelta = new Vector2(rt.sizeDelta.x, currentMeterSize);
+            rt.offsetMax = new Vector2(rt.offsetMax.x, currentMeterSize);
         }
         else
         {
-            if (currentMeterSize < powerMeterMaxSize)
-            {
-                currentMeterSize++;
-                rt.sizeDelta = new Vector2(rt.sizeDelta.x, currentMeterSize);
-            }
+            currentMeterSize = powerMeterMinSize;
+            rt.offsetMax = new Vector2(rt.offsetMax.x, currentMeterSize);
         }
+        
     }
 }
