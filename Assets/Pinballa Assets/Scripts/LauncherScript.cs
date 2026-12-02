@@ -9,9 +9,17 @@ public class LauncherScript : MonoBehaviour
     
 
     public GameObject launcherPad;
+    private Transform launchPad_TF;
+    private float maxPadDistance_Z = 1.3f; //how far back the launchpad pulls back in the Z direction
+    private float maxPadDistance_Y = -0.45f; //how far back the launchpad pulls back in the Y direction
+    private Vector3 padStartingPosition;
+    private float padCurrentPosition_Z;
+    private float padCurrentPosition_Y;
+
+    public float windTime = 0.25f;
 
     public RawImage powerMeter;
-    public RectTransform rt;
+    public RectTransform powerMeter_RT;
     private float powerMeterMinSize = -720f;
     private float powerMeterMaxSize = -575f;
     private float currentMeterSize;
@@ -23,16 +31,18 @@ public class LauncherScript : MonoBehaviour
     void Start()
     {
         
-        rt = powerMeter.GetComponent<RectTransform>();
+        powerMeter_RT = powerMeter.GetComponent<RectTransform>();
+        launchPad_TF = launcherPad.GetComponent<Transform>();
 
         top = powerMeterMinSize;
-        Debug.Log("Top: " + top);
-
-        Debug.Log("Current Power Bar Size: " + rt.offsetMax);
         //Set the power meter to the starting size; invisible when the game starts
-        rt.offsetMax = new Vector2(rt.offsetMax.x, top);
-        //currentMeterSize = rt.offsetMax.y;
-        Debug.Log("Starting size: " + rt.offsetMax.y);
+        powerMeter_RT.offsetMax = new Vector2(powerMeter_RT.offsetMax.x, top);
+
+        //Set the launch pad to the starting position
+        padStartingPosition = new Vector3(launchPad_TF.localPosition.x, launchPad_TF.localPosition.y, launchPad_TF.localPosition.z);
+        padCurrentPosition_Z = padStartingPosition.z;
+        padCurrentPosition_Y = padStartingPosition.y;
+        launchPad_TF.localPosition = padStartingPosition;
     }
 
     // Update is called once per frame
@@ -59,18 +69,40 @@ public class LauncherScript : MonoBehaviour
     {
         if (isWinding)
         {
+            //Power Meter Logic
             currentMeterSize++;
             if (currentMeterSize > powerMeterMaxSize)
             {
                 currentMeterSize = powerMeterMaxSize;
             }
-            rt.offsetMax = new Vector2(rt.offsetMax.x, currentMeterSize);
+            powerMeter_RT.offsetMax = new Vector2(powerMeter_RT.offsetMax.x, currentMeterSize);
+
+            //Launch Pad Logic
+            padCurrentPosition_Z -= 1f * windTime * Time.deltaTime;
+            //padCurrentPosition_Y -= 0.5f * windTime * Time.deltaTime;
+            if (padCurrentPosition_Z < maxPadDistance_Z)
+            {
+                padCurrentPosition_Z = maxPadDistance_Z;
+            }
+            
+            launchPad_TF.localPosition = new Vector3(launchPad_TF.localPosition.x, padCurrentPosition_Y, padCurrentPosition_Z);
         }
         else
         {
+            //Power Meter Logic
             currentMeterSize = powerMeterMinSize;
-            rt.offsetMax = new Vector2(rt.offsetMax.x, currentMeterSize);
+            powerMeter_RT.offsetMax = new Vector2(powerMeter_RT.offsetMax.x, currentMeterSize);
+
+            //Launch Pad Logic
+            padCurrentPosition_Z += 1f * (windTime * 8) * Time.deltaTime;
+            //padCurrentPosition_Y += 0.5f * (windTime * 8) * Time.deltaTime;
+            if (padCurrentPosition_Z > padStartingPosition.z)
+            {
+                padCurrentPosition_Z = padStartingPosition.z;
+            }
+            
+            launchPad_TF.localPosition = new Vector3(launchPad_TF.localPosition.x, padCurrentPosition_Y, padCurrentPosition_Z);
         }
-        
+
     }
 }
