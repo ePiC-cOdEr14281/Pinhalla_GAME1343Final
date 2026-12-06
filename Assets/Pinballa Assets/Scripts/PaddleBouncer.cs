@@ -38,7 +38,7 @@ public class PaddleBouncer : MonoBehaviour
     }
     
 
-    /*
+    
     void OnTriggerStay(Collider other)
     {
         float tickRate = 0.5f;
@@ -64,5 +64,5 @@ public class PaddleBouncer : MonoBehaviour
             Vector3 direction = other.gameObject.transform.position - gameObject.transform.position;
             pb.Bounce(bouncePower * Vector3.forward + direction.normalized);
         }
-    } */
+    } 
 }

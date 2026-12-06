@@ -11,7 +11,7 @@ public class LauncherScript : MonoBehaviour
     public GameObject launcherPad;
     private Transform launchPad_TF;
     private float maxPadDistance_Z = 1.3f; //how far back the launchpad pulls back in the Z direction
-    private float maxPadDistance_Y = -0.45f; //how far back the launchpad pulls back in the Y direction
+    //private float maxPadDistance_Y = -0.45f; //how far back the launchpad pulls back in the Y direction
     private Vector3 padStartingPosition;
     private float padCurrentPosition_Z;
     private float padCurrentPosition_Y;

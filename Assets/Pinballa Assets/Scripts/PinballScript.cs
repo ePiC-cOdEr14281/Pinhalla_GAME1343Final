@@ -5,6 +5,8 @@ public class PinballScript : MonoBehaviour
     public float maxLinearSpeed = 250;
     public float maxAngularSpeed = 100;
 
+    public GameManager gameManagerRef;
+
     Vector3 startingLocation = Vector3.zero;
     Quaternion startingRotation = Quaternion.identity;
 
