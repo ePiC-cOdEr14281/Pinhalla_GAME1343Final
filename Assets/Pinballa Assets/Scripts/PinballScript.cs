@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class PinballScript : MonoBehaviour
 {
-    public float maxLinearSpeed = 250;
-    public float maxAngularSpeed = 250;
+    public float maxLinearSpeed = 2500;
+    public float maxAngularSpeed = 2500;
 
     public GameManager gameManagerRef;
 
@@ -18,6 +18,7 @@ public class PinballScript : MonoBehaviour
         startingRotation = gameObject.transform.rotation;
 
         rb = gameObject.GetComponent<Rigidbody>();
+        rb.WakeUp();
     }
 
     void Update()
@@ -31,6 +32,7 @@ public class PinballScript : MonoBehaviour
         {
             rb.angularVelocity = rb.angularVelocity.normalized * maxAngularSpeed;
         }
+        
     }
 
     public void Reset()

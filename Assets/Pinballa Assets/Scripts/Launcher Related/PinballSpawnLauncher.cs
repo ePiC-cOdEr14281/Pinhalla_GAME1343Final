@@ -38,6 +38,7 @@ public class PinballSpawnLauncher : MonoBehaviour
         {
             Debug.Log("Rigidbody Found!");
             pinball_rb.AddForce(launchDirection * launchPower);
+            Debug.Log("Launch Power: " + launchPower);
         }
         else
         {
