@@ -8,10 +8,16 @@ public class PaddleBouncer : MonoBehaviour
     private FlipperScript fs;
 
     public float bouncePower;
+    public bool bouncerActive = false;
 
     void Start()
     {
         fs = flipperControl.GetComponent<FlipperScript>();
+    }
+
+    void Update()
+    {
+
     }
 
 
@@ -25,12 +31,7 @@ public class PaddleBouncer : MonoBehaviour
             return;
         }
 
-        if (fs.left)
-        {
-            Vector3 direction = other.gameObject.transform.position - gameObject.transform.position;
-            pb.Bounce(bouncePower * Vector3.forward + direction.normalized);
-        }
-        if (fs.right)
+        if (bouncerActive)
         {
             Vector3 direction = other.gameObject.transform.position - gameObject.transform.position;
             pb.Bounce(bouncePower * Vector3.forward + direction.normalized);
@@ -49,18 +50,11 @@ public class PaddleBouncer : MonoBehaviour
         {
             return;
         }
-        if (fs.left && Time.time >= nextTick)
+        if (bouncerActive && Time.time >= nextTick)
         {
             nextTick = Time.time + tickRate;
 
             //My logic after delay
-            Vector3 direction = other.gameObject.transform.position - gameObject.transform.position;
-            pb.Bounce(bouncePower * Vector3.forward + direction.normalized);
-        }
-        if (fs.right && Time.time >= nextTick)
-        {
-            nextTick = Time.time + tickRate;
-
             Vector3 direction = other.gameObject.transform.position - gameObject.transform.position;
             pb.Bounce(bouncePower * Vector3.forward + direction.normalized);
         }

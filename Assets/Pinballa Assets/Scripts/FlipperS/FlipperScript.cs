@@ -6,10 +6,12 @@ using UnityEngine.Rendering.Universal;
 public class FlipperScript : MonoBehaviour
 {
     public GameObject leftFlipper;
-    public GameObject rightFlipper;
+    public GameObject rightFlipper1;
+    public GameObject rightFlipper2;
 
     public GameObject leftPivot;
-    public GameObject rightPivot;
+    public GameObject rightPivot1;
+    public GameObject rightPivot2;
 
     Quaternion leftStartingRotation;
     Quaternion rightStartingRotation;
@@ -25,7 +27,7 @@ public class FlipperScript : MonoBehaviour
     void Start()
     {
         leftStartingRotation = leftFlipper.transform.rotation;
-        rightStartingRotation = rightFlipper.transform.rotation;
+        rightStartingRotation = rightFlipper1.transform.rotation;
     }
 
     // Update is called once per frame
@@ -34,7 +36,11 @@ public class FlipperScript : MonoBehaviour
         GetInput();
 
         float l_horizontal = 0, r_horizontal = 0;
-        if(left)
+        leftFlipper.transform.GetChild(0).GetComponent<PaddleBouncer>().bouncerActive = left;
+        rightFlipper1.transform.GetChild(0).GetComponent<PaddleBouncer>().bouncerActive = right;
+        rightFlipper2.transform.GetChild(0).GetComponent<PaddleBouncer>().bouncerActive = right;
+
+        if (left)
         {
             l_horizontal = -1;
         }
@@ -69,7 +75,8 @@ public class FlipperScript : MonoBehaviour
         if (rightValue > 0)
         {
             //Rotates the Right Flipper in the Up direction
-            rightPivot.transform.rotation = Quaternion.RotateTowards(rightPivot.transform.rotation, rightStartingRotation * Quaternion.Euler(0, 25, 0), flipRotationRate * Time.deltaTime);
+            rightPivot1.transform.rotation = Quaternion.RotateTowards(rightPivot1.transform.rotation, rightStartingRotation * Quaternion.Euler(0, 25, 0), flipRotationRate * Time.deltaTime);
+            rightPivot2.transform.rotation = Quaternion.RotateTowards(rightPivot2.transform.rotation, rightStartingRotation * Quaternion.Euler(0, 25, 0), flipRotationRate * Time.deltaTime);
         }
         if (leftValue == 0)
         {
@@ -78,7 +85,8 @@ public class FlipperScript : MonoBehaviour
         }
         if  (rightValue == 0)
         {
-            rightPivot.transform.rotation = Quaternion.RotateTowards(rightPivot.transform.rotation, rightStartingRotation, flipRotationRate * Time.deltaTime);
+            rightPivot1.transform.rotation = Quaternion.RotateTowards(rightPivot1.transform.rotation, rightStartingRotation, flipRotationRate * Time.deltaTime);
+            rightPivot2.transform.rotation = Quaternion.RotateTowards(rightPivot2.transform.rotation, rightStartingRotation, flipRotationRate * Time.deltaTime);
         }
 
     }

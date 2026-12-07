@@ -3,7 +3,7 @@ using UnityEngine;
 public class PinballScript : MonoBehaviour
 {
     public float maxLinearSpeed = 250;
-    public float maxAngularSpeed = 100;
+    public float maxAngularSpeed = 250;
 
     public GameManager gameManagerRef;
 
@@ -43,6 +43,7 @@ public class PinballScript : MonoBehaviour
 
     public void Bounce(Vector3 direction)
     {
+        Debug.Log("Ball Bounced!");
         Vector3 bounce = direction;
         rb.AddForce(bounce);
     }

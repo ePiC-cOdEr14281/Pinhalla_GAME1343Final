@@ -3,12 +3,18 @@ using UnityEngine.InputSystem;
 
 public class PinballSpawnLauncher : MonoBehaviour
 {
+    public LauncherScript launcherScript;
     public GameObject spawnPoint;
     public GameObject pinballPrefab;
     private GameObject currentBall;
+
+    public GameObject ballCheckBox;
     private Rigidbody pinball_rb;
-    public float launchPower = 1000f;
+    
+    
     private Vector3 launchDirection;
+
+    public bool needsRelaunch = false;
 
 
     void Start()
@@ -23,7 +29,7 @@ public class PinballSpawnLauncher : MonoBehaviour
 
     }
 
-    public void SpawnBall()
+    public void SpawnBallLaunch(float launchPower)
     {
         currentBall = Instantiate(pinballPrefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
         Debug.Log("Spawned Ball: " + currentBall.name);
@@ -38,5 +44,18 @@ public class PinballSpawnLauncher : MonoBehaviour
             Debug.Log("Rigidbody Not Found!");
         }
         
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+
+        if (other.gameObject == currentBall && needsRelaunch)
+        {
+            Debug.Log("Ball Entered Launch Area: " + other.gameObject.name);
+            Destroy(currentBall);
+            launcherScript.SetLaunch(true);
+            launcherScript.pinballDecoy.SetActive(true);
+            needsRelaunch = false;
+        }
     }
 }

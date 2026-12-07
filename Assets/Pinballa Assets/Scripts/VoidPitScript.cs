@@ -7,9 +7,8 @@ public class VoidPitScript : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         Debug.Log("Pit Found: " + other.gameObject.name);
-
-        
-        if (other.name.Contains("Pinball"))
+        PinballScript pb = other.gameObject.GetComponent<PinballScript>();
+        if (pb)
         {
             Debug.Log("Ball Gone!");
             Destroy(other.gameObject);
